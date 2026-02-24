@@ -1,5 +1,7 @@
 package tn.esptit.nourbouguerra.services.implementations;
 
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 import tn.esptit.nourbouguerra.Repository.SkierRepository;
 import tn.esptit.nourbouguerra.entities.Skier;
 import tn.esptit.nourbouguerra.services.interfaces.ISkierServices;
@@ -7,7 +9,8 @@ import tn.esptit.nourbouguerra.services.interfaces.ISkierServices;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
-
+@AllArgsConstructor
+@Service
 public class SkierServicesImpl implements ISkierServices {
     SkierRepository skierRepository;
 

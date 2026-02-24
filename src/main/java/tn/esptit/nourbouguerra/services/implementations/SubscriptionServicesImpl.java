@@ -1,11 +1,14 @@
 package tn.esptit.nourbouguerra.services.implementations;
 
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 import tn.esptit.nourbouguerra.Repository.SubscriptionRepository;
 import tn.esptit.nourbouguerra.entities.Subscription;
 import tn.esptit.nourbouguerra.services.interfaces.ISubscriptionServices;
 
 import java.util.List;
-
+@AllArgsConstructor
+@Service
 public class SubscriptionServicesImpl implements ISubscriptionServices {
     SubscriptionRepository subscriptionRepository;
 

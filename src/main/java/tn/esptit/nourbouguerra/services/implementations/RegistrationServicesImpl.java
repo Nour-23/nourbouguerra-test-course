@@ -1,12 +1,15 @@
 package tn.esptit.nourbouguerra.services.implementations;
 
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 import tn.esptit.nourbouguerra.Repository.RegistrationRepository;
 import tn.esptit.nourbouguerra.entities.Registration;
 import tn.esptit.nourbouguerra.services.interfaces.IRegistrationServices;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
+@AllArgsConstructor
+@Service
+
 public class RegistrationServicesImpl implements IRegistrationServices {
     RegistrationRepository registrationRepository;
 
