@@ -39,4 +39,13 @@ public class InstructorController {
     {
         return instructorServices.retriveAllInstructors();
     }
+    @PostMapping("/add-and-assign/{idCourse}")
+    public Instructor addInstructor(@RequestBody Instructor instructor,
+                                    @PathVariable Long numCourse) {
+
+        return instructorServices.addInstructorAndAssignToCourse(instructor, numCourse);
+    }
+
+
 }
+

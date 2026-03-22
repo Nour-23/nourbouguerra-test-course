@@ -32,7 +32,7 @@ public class CouseController {
     @DeleteMapping("/remove/{numCourse}")
     public  void removeCourse(@PathVariable("numCourse") Long numCourse)
     {
-         courseServices.retrieveCourse(numCourse);
+         courseServices.deleteCourse(numCourse);
     }
     @GetMapping("/retrieve-all")
     public List<Course> retrieveAllCourse(  )

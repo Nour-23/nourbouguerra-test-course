@@ -4,9 +4,13 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esptit.nourbouguerra.Repository.SubscriptionRepository;
 import tn.esptit.nourbouguerra.entities.Subscription;
+import tn.esptit.nourbouguerra.entities.TypeSubscription;
 import tn.esptit.nourbouguerra.services.interfaces.ISubscriptionServices;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
+
 @AllArgsConstructor
 @Service
 public class SubscriptionServicesImpl implements ISubscriptionServices {
@@ -37,5 +41,13 @@ public class SubscriptionServicesImpl implements ISubscriptionServices {
     public void deleteSubscription(Long numSubscription) {
         subscriptionRepository.deleteById(numSubscription);
 
+    }
+    @Override
+    public Set<Subscription> getSubscriptionByType(TypeSubscription type) {
+        return subscriptionRepository.getSubscriptionByType(type);
+    }
+    @Override
+    public List<Subscription> retrieveSubscriptionsByDates(LocalDate startDate, LocalDate endDate) {
+        return subscriptionRepository.retrieveSubscriptionsByDates(startDate, endDate);
     }
 }

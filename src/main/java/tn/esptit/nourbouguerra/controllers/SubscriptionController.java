@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esptit.nourbouguerra.entities.Subscription;
 import tn.esptit.nourbouguerra.services.interfaces.ISubscriptionServices;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -38,5 +39,10 @@ public class SubscriptionController {
     public List<Subscription> retrieveAllSubscription(  )
     {
         return subscriptionServices.retriveAllSubscriptions();
+    }
+    @GetMapping("/subscriptions/{start}/{end}")
+    public List<Subscription> getSubsByDates(@PathVariable LocalDate start,
+                                             @PathVariable LocalDate end) {
+        return subscriptionServices.retrieveSubscriptionsByDates(start, end);
     }
 }

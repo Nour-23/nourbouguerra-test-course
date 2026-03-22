@@ -24,6 +24,6 @@ public class Course implements Serializable {
     private Support typeSu;
     @OneToMany (cascade = CascadeType.ALL,mappedBy = "course")
     private Set<Registration> Registrations;
-
-
+    @ManyToOne
+    private Instructor instructor;
 }

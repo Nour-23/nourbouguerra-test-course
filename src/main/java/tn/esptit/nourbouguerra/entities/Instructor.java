@@ -19,8 +19,8 @@ public class Instructor implements Serializable {
     private String firstName;
     private String lastName ;
     private LocalDate dateOfHire;
-    @OneToMany(cascade = CascadeType.ALL)
-    private Set<Course> Courses;
+    /*@OneToMany(cascade = CascadeType.ALL)
+    private Set<Course> Courses;*/
 
 
 }

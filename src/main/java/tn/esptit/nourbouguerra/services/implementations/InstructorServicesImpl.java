@@ -2,6 +2,7 @@ package tn.esptit.nourbouguerra.services.implementations;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esptit.nourbouguerra.Repository.CourseRepository;
 import tn.esptit.nourbouguerra.Repository.InstructorRepository;
 import tn.esptit.nourbouguerra.entities.Course;
 import tn.esptit.nourbouguerra.entities.Instructor;
@@ -15,6 +16,7 @@ import java.util.List;
 public class InstructorServicesImpl implements IInstructorServices {
 
     InstructorRepository instructorRepository;
+     CourseRepository courseRepository;
 
     @Override
     public List<Instructor> retriveAllInstructors() {
@@ -43,5 +45,18 @@ public class InstructorServicesImpl implements IInstructorServices {
     public void deleteInstructor(Long numInstructor) {
         instructorRepository.deleteById(numInstructor);
 
+    }
+    @Override
+    public Instructor addInstructorAndAssignToCourse(Instructor instructor, Long numCourse) {
+
+        Course course = courseRepository.findById(numCourse).orElse(null);
+
+        instructorRepository.save(instructor);
+
+        course.setInstructor(instructor);
+
+        courseRepository.save(course);
+
+        return instructor;
     }
 }

@@ -12,4 +12,5 @@ public interface IInstructorServices {
     Instructor UpdateInstructor(Instructor Instructor);
     Instructor retriveInstructor(Long numInstructor);
     void deleteInstructor(Long numInstructor);
+    Instructor addInstructorAndAssignToCourse(Instructor instructor, Long numCourse);
 }
